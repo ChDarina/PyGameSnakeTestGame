@@ -28,12 +28,15 @@ food = Object()
 
 # Флаг инициализации пользователя
 user_initialized = False
+# Имя пользователя
 username = ""
 
 # Создание инпута
-input_rect = pg.Rect(200, 200, 140, 32)
+input_label_rect = pg.Rect(150, 100, 200, 100)
+input_rect = pg.Rect(150, 200, 140, 32)
+
 # Создание экрана завершения игры
-game_over_rect = pg.Rect(100, 100, 200, 200)
+game_over_rect = pg.Rect(150, 100, 200, 200)
 game_over = False
 
 # Главный цикл игры
@@ -65,6 +68,18 @@ while True:
             # Заливка игрового экрана цветом
             gameScreen.fill(BACKGROUND_COLOR)
 
+            # Текст заголовка инпута
+            input_label_text = "Write your name below\nPress Enter to begin the game"
+
+            # Отрисовка текста заголовка инпута
+            input_label_text_surface = BASE_FONT.render(
+                input_label_text, True, pg.Color("white")
+            )
+            gameScreen.blit(
+                input_label_text_surface,
+                (input_label_rect.x + 5, input_label_rect.y + 5),
+            )
+
             # В зависимости от активности инпута меняется цвет инпута
             input_color = FOOD_COLOR if input_active else SNAKE_COLOR
 
@@ -90,7 +105,9 @@ while True:
                     gameScreen.fill(BACKGROUND_COLOR)
 
                     # Формирование текста окончания игры
-                    game_over_text = "GAME OVER"
+                    game_over_text = (
+                        f"GAME OVER\nYour score: {snake.length - 1}\n\nTop 5 players:"
+                    )
                     for line in top_5_player:
                         game_over_text += f"\n{line[1]}: {line[2]}"
                     game_over_text += "\nPress Enter to start new game"
@@ -106,7 +123,18 @@ while True:
                     # Если игрок нажал Enter, меняется флаг начала игры
                     if event.type == pg.KEYDOWN and event.key == pg.K_RETURN:
                         begin_new_game = True
-                #Если новая игра начата
+                        # Заливка игрового экрана цветом
+                        gameScreen.fill(BACKGROUND_COLOR)
+                        # Отрисовка текста загрузки новой игры
+                        game_over_text = 'Now loading...'
+                        text_surface = BASE_FONT.render(
+                            game_over_text, True, pg.Color("white")
+                        )
+                        gameScreen.blit(
+                            text_surface, (game_over_rect.x + 80, game_over_rect.y + 100)
+                        )
+
+                # Если новая игра начата
                 else:
                     # Сброс длины змейки и расположения объектов
                     snake.rect.center, food.rect.center = (
