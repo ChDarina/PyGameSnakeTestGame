@@ -32,8 +32,8 @@ user_initialized = False
 username = ""
 
 # Создание инпута
-input_label_rect = pg.Rect(150, 100, 200, 100)
-input_rect = pg.Rect(150, 200, 140, 32)
+input_label_rect = pg.Rect(100, 100, 200, 100)
+input_rect = pg.Rect(100, 200, 140, 32)
 
 # Создание экрана завершения игры
 game_over_rect = pg.Rect(150, 100, 200, 200)
@@ -69,7 +69,7 @@ while True:
             gameScreen.fill(BACKGROUND_COLOR)
 
             # Текст заголовка инпута
-            input_label_text = "Write your name below\nPress Enter to begin the game"
+            input_label_text = "Write your name below\nPress Enter to begin the game\nYou win at reaching 20 points and above!"
 
             # Отрисовка текста заголовка инпута
             input_label_text_surface = BASE_FONT.render(
@@ -105,12 +105,13 @@ while True:
                     gameScreen.fill(BACKGROUND_COLOR)
 
                     # Формирование текста окончания игры
-                    game_over_text = (
-                        f"GAME OVER\nYour score: {snake.length - 1}\n\nTop 5 players:"
-                    )
+                    game_over_text = f"GAME OVER\nYour score: {snake.length - 1}"
+                    if snake.length > 20:
+                        game_over_text += "\nYou won!"
+                    game_over_text += "\n\nTop 5 players:"
                     for line in top_5_player:
                         game_over_text += f"\n{line[1]}: {line[2]}"
-                    game_over_text += "\nPress Enter to start new game"
+                    game_over_text += "\n\nPress Enter to start new game"
 
                     # Отрисовка текста окончания игры
                     text_surface = BASE_FONT.render(
@@ -126,12 +127,13 @@ while True:
                         # Заливка игрового экрана цветом
                         gameScreen.fill(BACKGROUND_COLOR)
                         # Отрисовка текста загрузки новой игры
-                        game_over_text = 'Now loading...'
+                        game_over_text = "Now loading..."
                         text_surface = BASE_FONT.render(
                             game_over_text, True, pg.Color("white")
                         )
                         gameScreen.blit(
-                            text_surface, (game_over_rect.x + 80, game_over_rect.y + 100)
+                            text_surface,
+                            (game_over_rect.x + 80, game_over_rect.y + 100),
                         )
 
                 # Если новая игра начата
